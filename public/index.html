@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>مسابقة الكرسي</title>
+<style>
+  :root{
+    --bg:#0f1120; --bg2:#171a30; --card:#1e2140; --accent:#ffb703; --accent2:#fb8500;
+    --teamA:#2ec4b6; --teamB:#ef476f; --good:#2ec4b6; --bad:#ef476f; --text:#f5f6fa; --muted:#9698b8;
+    --gold:#ffd60a;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;height:100%;}
+  body{
+    background:radial-gradient(circle at top, var(--bg2), var(--bg));
+    color:var(--text); font-family:'Tahoma','Segoe UI',sans-serif;
+    min-height:100vh; display:flex; flex-direction:column; align-items:center;
+    padding:16px; overflow-x:hidden;
+  }
+  h1,h2,h3{margin:.2em 0;}
+  .app{width:100%; max-width:560px; display:flex; flex-direction:column; gap:16px; position:relative;}
+  .card{
+    background:var(--card); border-radius:18px; padding:20px;
+    box-shadow:0 8px 24px rgba(0,0,0,.35);
+  }
+  .card.golden{
+    background:linear-gradient(160deg,#3a2f00,#1e2140);
+    border:2px solid var(--gold);
+    box-shadow:0 0 24px rgba(255,214,10,.5);
+  }
+  .center{text-align:center;}
+  button{
+    font-family:inherit; cursor:pointer; border:none; border-radius:12px;
+    padding:14px 18px; font-size:16px; font-weight:bold; color:#0f1120;
+    background:var(--accent); transition:transform .1s ease, opacity .1s ease;
+  }
+  button:active{transform:scale(.96);}
+  button.secondary{background:#2b2f55; color:var(--text);}
+  button.danger{background:var(--bad); color:#fff;}
+  button.good{background:var(--good); color:#06231e;}
+  button.gold{background:linear-gradient(135deg,#ffd60a,#fb8500); color:#2a1a00;}
+  button:disabled{opacity:.4; cursor:not-allowed;}
+  .stack{display:flex; flex-direction:column; gap:12px;}
+  .row{display:flex; gap:12px;}
+  .row > *{flex:1;}
+  input, select, textarea{
+    width:100%; padding:12px; border-radius:10px; border:1px solid #35386b;
+    background:#12142a; color:var(--text); font-size:15px; font-family:inherit;
+  }
+  label{font-size:13px; color:var(--muted); margin-bottom:4px; display:block;}
+  .code-badge{
+    font-size:32px; letter-spacing:6px; font-weight:900; text-align:center;
+    background:#12142a; border-radius:12px; padding:14px; color:var(--accent);
+    border:2px dashed var(--accent2);
+  }
+  .muted{color:var(--muted); font-size:13px;}
+  .scoreboard{display:flex; gap:12px;}
+  .team-box{flex:1; border-radius:14px; padding:14px; text-align:center; position:relative;}
+  .team-box.A{background:linear-gradient(160deg,#123c39,#0f1120);}
+  .team-box.B{background:linear-gradient(160deg,#3c1120,#0f1120);}
+  .team-score{font-size:36px; font-weight:900;}
+  .sets-badge{font-size:12px; background:#12142a; border-radius:999px; padding:2px 10px; display:inline-block; margin-top:4px;}
+  .buzz-btn{
+    width:100%; aspect-ratio:1/1; max-width:260px; margin:10px auto; display:flex;
+    align-items:center; justify-content:center; border-radius:50%;
+    font-size:26px; font-weight:900; color:#fff;
+    background:radial-gradient(circle at 35% 30%, #ff5a5f, #c9184a);
+    box-shadow:0 10px 30px rgba(201,24,74,.5);
+    position:relative;
+  }
+  .buzz-btn:disabled{background:#33344f; box-shadow:none; color:#77799c;}
+  .timer{font-size:46px; font-weight:900; text-align:center; color:var(--accent);}
+  .timer.golden{color:var(--gold);}
+  .pill{display:inline-block; padding:4px 12px; border-radius:999px; background:#2b2f55; font-size:12px; margin:2px;}
+  .pill.golden{background:linear-gradient(135deg,#ffd60a,#fb8500); color:#2a1a00; font-weight:bold;}
+  .qlist{max-height:130px; overflow-y:auto; font-size:13px; color:var(--muted); display:flex; flex-direction:column; gap:4px;}
+  .qitem{background:#12142a; padding:6px 10px; border-radius:8px; display:flex; justify-content:space-between;}
+  .hidden{display:none !important;}
+  .winner-banner{
+    text-align:center; padding:14px; border-radius:12px; background:#2b2f55;
+    font-size:18px; font-weight:bold; color:var(--accent);
+  }
+  .difficulty-btn{flex:1;}
+  .diff-easy{background:#2ec4b6;}
+  .diff-medium{background:#ffb703;}
+  .diff-hard{background:#ef476f; color:#fff;}
+  a{color:var(--accent);}
+  .top-nav{display:flex; justify-content:space-between; align-items:center;}
+  .link-btn{background:none; color:var(--muted); font-weight:normal; text-decoration:underline; padding:4px;}
+  .question-box{
+    background:#12142a; border-radius:14px; padding:18px; font-size:19px; text-align:center;
+    font-weight:bold; line-height:1.5;
+  }
+  .question-box.golden{ background:linear-gradient(160deg,#3a2f00,#12142a); border:2px solid var(--gold); }
+  .answer-box{background:#0d2b22; border:1px dashed var(--good); border-radius:12px; padding:12px; margin-top:8px;}
+  .floating-pts{
+    position:fixed; top:40%; left:50%; transform:translate(-50%,-50%);
+    font-size:64px; font-weight:900; z-index:999; pointer-events:none;
+    animation: floatUp 1.4s ease-out forwards;
+  }
+  .floating-pts.pos{ color:var(--good); text-shadow:0 0 20px rgba(46,196,182,.8); }
+  .floating-pts.neg{ color:var(--bad); text-shadow:0 0 20px rgba(239,71,111,.8); }
+  @keyframes floatUp{
+    0%{opacity:0; transform:translate(-50%,-30%) scale(.5);}
+    20%{opacity:1; transform:translate(-50%,-50%) scale(1.2);}
+    70%{opacity:1; transform:translate(-50%,-70%) scale(1);}
+    100%{opacity:0; transform:translate(-50%,-90%) scale(.9);}
+  }
+  .ns-tag{font-size:11px; color:var(--muted); text-align:center;}
+  .set-end-banner{
+    text-align:center; padding:24px; border-radius:16px;
+    background:linear-gradient(160deg,#2a1e00,#1e2140); border:2px solid var(--gold);
+  }
+  .joker-row{display:flex; gap:8px;}
+  .freeze-warning{
+    background:#2a0d1a; border:1px solid var(--bad); border-radius:10px; padding:10px; text-align:center; color:var(--bad); font-size:13px;
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+const socket = io();
+
+function getClientId(){
+  let id = sessionStorage.getItem('bq_clientId');
+  if(!id){ id = 'c_' + Math.random().toString(36).slice(2) + Date.now().toString(36); sessionStorage.setItem('bq_clientId', id); }
+  return id;
+}
+const clientId = getClientId();
+
+let session = JSON.parse(sessionStorage.getItem('bq_session') || 'null');
+function saveSession(s){ session = s; sessionStorage.setItem('bq_session', JSON.stringify(s)); }
+function clearSession(){ session = null; sessionStorage.removeItem('bq_session'); }
+
+let state = null;
+let hostPreview = null; // { text, answer, difficulty, points, isGolden } — host only
+let view = 'landing';
+let lastHandledResultKey = null; // dedupe floating +N animation
+
+const app = document.getElementById('app');
+
+socket.on('state', (s) => {
+  const prevPhase = state ? state.phase : null;
+  state = s;
+  if (s.phase === 'ready') hostPreview = hostPreview; // keep until next select
+  maybeShowFloatingPoints(prevPhase);
+  render();
+});
+socket.on('hostQuestionPreview', (q) => { hostPreview = q; render(); });
+
+socket.on('connect', () => {
+  if (session && session.role === 'host') {
+    socket.emit('reclaimHost', { code: session.code, hostToken: session.hostToken, clientId }, (res) => {
+      if (res.ok) { view = 'game'; render(); } else { clearSession(); view = 'landing'; render(); }
+    });
+  } else if (session && session.role === 'team') {
+    socket.emit('joinTeam', { code: session.code, teamId: session.teamId, teamName: session.teamName, playerName: session.playerName, clientId }, (res) => {
+      if (res.ok) { view = 'game'; render(); } else { clearSession(); view = 'landing'; render(); }
+    });
+  } else if (session && session.role === 'individual') {
+    socket.emit('joinIndividual', { code: session.code, playerName: session.playerName, clientId }, (res) => {
+      if (res.ok) { view = 'game'; render(); } else { clearSession(); view = 'landing'; render(); }
+    });
+  } else {
+    render();
+  }
+});
+
+function esc(str){ const d=document.createElement('div'); d.innerText = str==null?'':str; return d.innerHTML; }
+
+function countdown(el, endsAt, onEnd){
+  if (!el) return;
+  if (el._interval) clearInterval(el._interval);
+  function tick(){
+    const remain = Math.max(0, Math.ceil((endsAt - Date.now())/1000));
+    el.innerText = remain + 'ث';
+    if (remain <= 0){ clearInterval(el._interval); if(onEnd) onEnd(); }
+  }
+  tick();
+  el._interval = setInterval(tick, 200);
+}
+
+function maybeShowFloatingPoints(prevPhase){
+  if (!state || !state.lastResult) return;
+  if (state.phase !== 'judged' && state.phase !== 'setEnded') return;
+  const key = state.lastResult.clientId + '_' + state.lastResult.points + '_' + state.lastResult.result + '_' + (state.fullLog ? state.fullLog.length : 0);
+  if (key === lastHandledResultKey) return;
+  lastHandledResultKey = key;
+
+  // only show the animation to the winner's own screen (and host)
+  const isMe = (session && session.role === 'host') ||
+    (state.lastResult.clientId === clientId);
+  if (!isMe) return;
+
+  const r = state.lastResult;
+  const sign = r.result === 'correct' ? '+' : '-';
+  const cls = r.result === 'correct' ? 'pos' : 'neg';
+  const el = document.createElement('div');
+  el.className = 'floating-pts ' + cls;
+  el.innerText = sign + r.points + (r.isGolden ? ' 🏆' : '');
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 1450);
+}
+
+// ---------- render ----------
+function render(){
+  if (view === 'game' && state){ renderGame(); return; }
+  if (view === 'createRoom'){ renderCreateRoom(); return; }
+  if (view === 'joinTeam'){ renderJoinTeam(); return; }
+  if (view === 'joinIndividual'){ renderJoinIndividual(); return; }
+  renderLanding();
+}
+
+function renderLanding(){
+  app.innerHTML = `
+    <div class="card center stack">
+      <h1>🪑 مسابقة الكرسي</h1>
+      <p class="muted">اختر طريقة الدخول</p>
+      <button id="btnCreate">🎙️ إنشاء غرفة (منظم)</button>
+      <button class="secondary" id="btnTeam">👥 الدخول كفريق</button>
+      <button class="secondary" id="btnIndividual">🙋 الدخول كفرد</button>
+    </div>
+  `;
+  document.getElementById('btnCreate').onclick = () => { view='createRoom'; render(); };
+  document.getElementById('btnTeam').onclick = () => { view='joinTeam'; render(); };
+  document.getElementById('btnIndividual').onclick = () => { view='joinIndividual'; render(); };
+}
+
+function renderCreateRoom(){
+  app.innerHTML = `
+    <div class="card stack">
+      <button class="link-btn" id="back">⟵ رجوع</button>
+      <h2>إنشاء غرفة جديدة</h2>
+      <label>نظام اللعب</label>
+      <div class="row">
+        <button class="secondary" id="modeTeams">فرق (فريقان)</button>
+        <button class="secondary" id="modeIndividual">أفراد متفرقون</button>
+      </div>
+      <p class="muted">بنك الأسئلة جاهز مسبقاً (مئات الأسئلة سهل/متوسط/صعب)، وتقدر تضيف المزيد لاحقاً.</p>
+      <p class="muted center" id="err"></p>
+    </div>
+  `;
+  document.getElementById('back').onclick = () => { view='landing'; render(); };
+  document.getElementById('modeTeams').onclick = () => doCreate('teams');
+  document.getElementById('modeIndividual').onclick = () => doCreate('individual');
+  function doCreate(mode){
+    socket.emit('createRoom', { mode, clientId }, (res) => {
+      if (!res.ok){ document.getElementById('err').innerText = res.error; return; }
+      saveSession({ role:'host', code: res.code, hostToken: res.hostToken });
+      view = 'game'; render();
+    });
+  }
+}
+
+function renderJoinTeam(){
+  app.innerHTML = `
+    <div class="card stack">
+      <button class="link-btn" id="back">⟵ رجوع</button>
+      <h2>الدخول كفريق</h2>
+      <div><label>كود الغرفة</label><input id="code" maxlength="4" style="text-transform:uppercase" placeholder="مثال: AB3K"></div>
+      <div>
+        <label>اختر فريقك</label>
+        <div class="row">
+          <button id="teamA" style="background:var(--teamA)">الفريق الأول (أ)</button>
+          <button id="teamB" style="background:var(--teamB); color:#fff">الفريق الثاني (ب)</button>
+        </div>
+      </div>
+      <div><label>اسم الفريق (يُعتمد أول مرة فقط)</label><input id="teamName" maxlength="30" placeholder="مثال: نجوم الإسكندرية"></div>
+      <div><label>اسمك أنت</label><input id="playerName" maxlength="20" placeholder="اسمك"></div>
+      <p class="muted center" id="err"></p>
+    </div>
+  `;
+  let chosenTeam = null;
+  document.getElementById('back').onclick = () => { view='landing'; render(); };
+  document.getElementById('teamA').onclick = () => { chosenTeam='A'; join(); };
+  document.getElementById('teamB').onclick = () => { chosenTeam='B'; join(); };
+  function join(){
+    const code = document.getElementById('code').value.trim().toUpperCase();
+    const teamName = document.getElementById('teamName').value.trim();
+    const playerName = document.getElementById('playerName').value.trim();
+    if (!code){ document.getElementById('err').innerText='اكتب كود الغرفة'; return; }
+    if (!playerName){ document.getElementById('err').innerText='اكتب اسمك'; return; }
+    socket.emit('joinTeam', { code, teamId: chosenTeam, teamName, playerName, clientId }, (res) => {
+      if (!res.ok){ document.getElementById('err').innerText = res.error; return; }
+      saveSession({ role:'team', code, teamId: res.teamId, teamName, playerName });
+      view = 'game'; render();
+    });
+  }
+}
+
+function renderJoinIndividual(){
+  app.innerHTML = `
+    <div class="card stack">
+      <button class="link-btn" id="back">⟵ رجوع</button>
+      <h2>الدخول كفرد</h2>
+      <div><label>كود الغرفة</label><input id="code" maxlength="4" style="text-transform:uppercase" placeholder="مثال: AB3K"></div>
+      <div><label>اسمك</label><input id="playerName" maxlength="20" placeholder="اسمك"></div>
+      <button id="joinBtn">دخول</button>
+      <p class="muted center" id="err"></p>
+    </div>
+  `;
+  document.getElementById('back').onclick = () => { view='landing'; render(); };
+  document.getElementById('joinBtn').onclick = () => {
+    const code = document.getElementById('code').value.trim().toUpperCase();
+    const playerName = document.getElementById('playerName').value.trim();
+    if (!code){ document.getElementById('err').innerText='اكتب كود الغرفة'; return; }
+    if (!playerName){ document.getElementById('err').innerText='اكتب اسمك'; return; }
+    socket.emit('joinIndividual', { code, playerName, clientId }, (res) => {
+      if (!res.ok){ document.getElementById('err').innerText = res.error; return; }
+      saveSession({ role:'individual', code, playerName });
+      view = 'game'; render();
+    });
+  };
+}
+
+function leaveRoom(){ clearSession(); location.reload(); }
+
+function renderGame(){
+  if (session && session.role === 'host') return renderHostGame();
+  if (session && session.role === 'team') return renderTeamGame();
+  if (session && session.role === 'individual') return renderIndividualGame();
+}
+
+function diffLabelOf(s){ return {easy:'سهل', medium:'متوسط', hard:'صعب'}[s]; }
+
+// ===================== HOST =====================
+function renderHostGame(){
+  const s = state;
+
+  if (s.phase === 'setEnded' && s.setEndedInfo){ renderSetEndedHost(s); return; }
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="top-nav">
+        <h2>🎙️ لوحة المنظم</h2>
+        <button class="link-btn" id="leave">إنهاء</button>
+      </div>
+      <div class="code-badge">${session.code}</div>
+    </div>
+
+    ${renderScoreboardHTML(s)}
+
+    <div class="card stack">
+      <h3>⚙️ إعدادات المؤقت والشوط</h3>
+      <div class="row">
+        <div><label>عدّاد الضغط (ث)</label><input id="buzzSec" type="number" min="3" max="120" value="${s.buzzWindowMs/1000}"></div>
+        <div><label>عدّاد الإجابة (ث)</label><input id="answerSec" type="number" min="3" max="120" value="${s.answerWindowMs/1000}"></div>
+      </div>
+      <div>
+        <label>نقاط نهاية الشوط (بين 50 و100) — الحالي: <strong>${s.targetScore}</strong></label>
+        <input id="targetScore" type="range" min="50" max="100" step="5" value="${s.targetScore}">
+      </div>
+      <button class="secondary" id="saveSettings">حفظ الإعدادات</button>
+      <p class="muted" id="settingsMsg"></p>
+    </div>
+
+    <div class="card stack">
+      <h3>بنك الأسئلة</h3>
+      <p class="muted">سهل: ${s.bank.easy.total - s.bank.easy.used}/${s.bank.easy.total} متبقي — متوسط: ${s.bank.medium.total - s.bank.medium.used}/${s.bank.medium.total} — صعب: ${s.bank.hard.total - s.bank.hard.used}/${s.bank.hard.total}</p>
+      <details>
+        <summary style="cursor:pointer; color:var(--accent);">➕ إضافة سؤال واحد</summary>
+        <div class="stack" style="margin-top:10px;">
+          <select id="bankDiff"><option value="easy">سهل</option><option value="medium">متوسط</option><option value="hard">صعب</option></select>
+          <input id="bankText" placeholder="نص السؤال">
+          <input id="bankAnswer" placeholder="الإجابة الصحيحة">
+          <button id="addQ">أضف</button>
+          <p class="muted" id="addErr"></p>
+        </div>
+      </details>
+      <details>
+        <summary style="cursor:pointer; color:var(--accent);">📋 استيراد مجموعة أسئلة دفعة واحدة</summary>
+        <div class="stack" style="margin-top:10px;">
+          <p class="muted">كل سطر بالصيغة: <code>الصعوبة|السؤال|الإجابة</code> — مثال: <code>easy|عاصمة مصر؟|القاهرة</code></p>
+          <textarea id="bulkText" rows="4" placeholder="easy|عاصمة مصر؟|القاهرة"></textarea>
+          <button id="bulkAdd">استيراد</button>
+          <p class="muted" id="bulkErr"></p>
+        </div>
+      </details>
+    </div>
+
+    <div class="card stack">
+      <h3>إدارة الجولة</h3>
+      ${s.currentQuestion ? `<p class="${s.currentQuestion.isGolden?'pill golden':'pill'}">${s.currentQuestion.isGolden?'🏆 كرسي ذهبي — ':''}${diffLabelOf(s.currentQuestion.difficulty)} (${s.currentQuestion.points} نقطة)</p>` : `<p class="muted">لم يتم اختيار سؤال بعد</p>`}
+
+      ${hostPreview ? `
+        <div class="question-box ${hostPreview.isGolden?'golden':''}">${esc(hostPreview.text)}</div>
+        <div class="answer-box"><strong>✅ الإجابة (تراها أنت فقط):</strong> ${esc(hostPreview.answer || 'لم تُدخل إجابة')}</div>
+      ` : ''}
+
+      <div class="row">
+        <button class="difficulty-btn diff-easy" id="pickEasy" ${s.bank.easy.total-s.bank.easy.used<=0?'disabled':''}>سؤال سهل عشوائي</button>
+        <button class="difficulty-btn diff-medium" id="pickMedium" ${s.bank.medium.total-s.bank.medium.used<=0?'disabled':''}>سؤال متوسط عشوائي</button>
+        <button class="difficulty-btn diff-hard" id="pickHard" ${s.bank.hard.total-s.bank.hard.used<=0?'disabled':''}>سؤال صعب عشوائي</button>
+      </div>
+
+      ${s.phase === 'ready' ? `<button id="startBuzz">🚀 ابدأ عدّاد الضغط</button>` : ''}
+      ${s.phase === 'buzzOpen' ? `<div class="timer" id="hostBuzzTimer">${s.buzzWindowMs/1000}ث</div><p class="center muted">في انتظار أول ضغطة...</p>` : ''}
+
+      ${s.phase === 'buzzed' && s.buzzWinner ? `
+        <div class="winner-banner">⚡ ${esc(s.buzzWinner.name)} ${s.buzzWinner.teamId ? '(فريق '+(s.buzzWinner.teamId==='A'?'أ':'ب')+')':''} ضغط أولاً!</div>
+        ${s.buzzWinner.nsElapsed ? `<p class="ns-tag">⏱️ وقت الاستجابة بدقة السيرفر: ${(Number(s.buzzWinner.nsElapsed)/1e6).toFixed(3)} ملي ثانية (${s.buzzWinner.nsElapsed} نانو ثانية)</p>` : ''}
+        <div class="timer" id="hostAnswerTimer">${s.answerWindowMs/1000}ث</div>
+        <div class="row">
+          <button class="good" id="judgeCorrect">✅ إجابة صحيحة</button>
+          <button class="danger" id="judgeWrong">❌ إجابة خاطئة</button>
+        </div>
+      ` : ''}
+
+      ${s.phase === 'judged' ? `<p class="center muted">تم تسجيل النتيجة. اختر السؤال التالي.</p>` : ''}
+
+      <button class="secondary" id="skipQ">⏭️ تخطي / سؤال جديد</button>
+      <p class="muted" id="ctrlErr"></p>
+    </div>
+
+    ${s.fullLog && s.fullLog.length ? `
+    <div class="card">
+      <h3>📜 سجل الأسئلة (${s.fullLog.length})</h3>
+      <div class="qlist">
+        ${s.fullLog.slice().reverse().map(l => `
+          <div class="qitem">
+            <span>${l.isGolden?'🏆 ':''}${diffLabelOf(l.difficulty)} — ${esc(l.text.slice(0,40))}${l.text.length>40?'…':''}</span>
+            <strong style="color:${l.result==='correct'?'var(--good)':'var(--bad)'}">${esc(l.winnerName)} ${l.result==='correct'?'✅':'❌'}</strong>
+          </div>
+        `).join('')}
+      </div>
+    </div>` : ''}
+  `;
+
+  document.getElementById('leave').onclick = leaveRoom;
+  document.getElementById('saveSettings').onclick = () => {
+    const buzzSeconds = document.getElementById('buzzSec').value;
+    const answerSeconds = document.getElementById('answerSec').value;
+    const targetScore = document.getElementById('targetScore').value;
+    socket.emit('hostUpdateSettings', { code: session.code, hostToken: session.hostToken, buzzSeconds, answerSeconds, targetScore }, (res) => {
+      document.getElementById('settingsMsg').innerText = res.ok ? 'تم الحفظ ✅' : (res.error || 'حدث خطأ');
+    });
+  };
+  document.getElementById('addQ').onclick = () => {
+    const difficulty = document.getElementById('bankDiff').value;
+    const text = document.getElementById('bankText').value;
+    const answer = document.getElementById('bankAnswer').value;
+    socket.emit('hostAddQuestion', { code: session.code, hostToken: session.hostToken, difficulty, text, answer }, (res) => {
+      if (!res.ok) document.getElementById('addErr').innerText = res.error;
+      else { document.getElementById('bankText').value=''; document.getElementById('bankAnswer').value=''; }
+    });
+  };
+  document.getElementById('bulkAdd').onclick = () => {
+    const raw = document.getElementById('bulkText').value;
+    socket.emit('hostBulkImport', { code: session.code, hostToken: session.hostToken, raw }, (res) => {
+      if (!res.ok) document.getElementById('bulkErr').innerText = res.error;
+      else { document.getElementById('bulkErr').innerText = `تمت إضافة ${res.added} سؤال (تم تجاهل ${res.skipped})`; document.getElementById('bulkText').value=''; }
+    });
+  };
+  document.getElementById('pickEasy').onclick = () => pick('easy');
+  document.getElementById('pickMedium').onclick = () => pick('medium');
+  document.getElementById('pickHard').onclick = () => pick('hard');
+  function pick(difficulty){
+    socket.emit('hostSelectQuestion', { code: session.code, hostToken: session.hostToken, difficulty }, (res) => {
+      if (!res.ok) document.getElementById('ctrlErr').innerText = res.error;
+    });
+  }
+  const startBuzzBtn = document.getElementById('startBuzz');
+  if (startBuzzBtn) startBuzzBtn.onclick = () => {
+    socket.emit('hostStartBuzz', { code: session.code, hostToken: session.hostToken }, (res) => {
+      if (!res.ok) document.getElementById('ctrlErr').innerText = res.error;
+    });
+  };
+  const judgeCorrectBtn = document.getElementById('judgeCorrect');
+  if (judgeCorrectBtn) judgeCorrectBtn.onclick = () => judge('correct');
+  const judgeWrongBtn = document.getElementById('judgeWrong');
+  if (judgeWrongBtn) judgeWrongBtn.onclick = () => judge('wrong');
+  function judge(result){
+    socket.emit('hostJudge', { code: session.code, hostToken: session.hostToken, result }, (res) => {
+      if (!res.ok) document.getElementById('ctrlErr').innerText = res.error;
+    });
+  }
+  document.getElementById('skipQ').onclick = () => {
+    socket.emit('hostSkip', { code: session.code, hostToken: session.hostToken }, () => {});
+  };
+
+  if (s.phase === 'buzzOpen' && s.buzzWindowEndsAt) countdown(document.getElementById('hostBuzzTimer'), s.buzzWindowEndsAt);
+  if (s.phase === 'buzzed' && s.answerWindowEndsAt) countdown(document.getElementById('hostAnswerTimer'), s.answerWindowEndsAt);
+}
+
+function renderSetEndedHost(s){
+  const info = s.setEndedInfo;
+  const title = s.mode === 'teams'
+    ? `🏆 فاز ${esc(info.winnerName || (info.winnerTeam==='A'?s.teams.A.name:s.teams.B.name))} بالشوط!`
+    : `🏆 فاز ${esc(info.winnerPlayer)} بالشوط!`;
+  app.innerHTML = `
+    <div class="card">
+      <div class="top-nav"><h2>🎙️ لوحة المنظم</h2><button class="link-btn" id="leave">إنهاء</button></div>
+      <div class="code-badge">${session.code}</div>
+    </div>
+    <div class="set-end-banner">
+      <h2>${title}</h2>
+      ${s.mode==='teams' ? `<p class="muted">النتيجة النهائية: ${esc(s.teams.A.name)} ${info.scoreA} — ${info.scoreB} ${esc(s.teams.B.name)}</p>` : ''}
+    </div>
+    ${renderScoreboardHTML(s)}
+    <div class="card center">
+      <button id="nextSet">▶️ ابدأ الشوط التالي</button>
+    </div>
+  `;
+  document.getElementById('leave').onclick = leaveRoom;
+  document.getElementById('nextSet').onclick = () => {
+    socket.emit('hostStartNextSet', { code: session.code, hostToken: session.hostToken }, () => {});
+  };
+}
+
+function renderScoreboardHTML(s){
+  if (s.mode === 'teams'){
+    return `
+      <div class="card">
+        <div class="scoreboard">
+          <div class="team-box A">
+            <div>${esc(s.teams.A.name || 'الفريق الأول')}</div>
+            <div class="team-score">${s.teams.A.score}</div>
+            <div class="sets-badge">🏆 ${s.teams.A.setsWon} شوط</div>
+            <div class="muted">${s.teams.A.count} لاعب ${s.teams.A.jokerUsed ? '· 🃏 استُخدم' : '· 🃏 متاح'}</div>
+          </div>
+          <div class="team-box B">
+            <div>${esc(s.teams.B.name || 'الفريق الثاني')}</div>
+            <div class="team-score">${s.teams.B.score}</div>
+            <div class="sets-badge">🏆 ${s.teams.B.setsWon} شوط</div>
+            <div class="muted">${s.teams.B.count} لاعب ${s.teams.B.jokerUsed ? '· 🃏 استُخدم' : '· 🃏 متاح'}</div>
+          </div>
+        </div>
+        <p class="muted center" style="margin-top:8px;">الهدف: أول من يصل ${s.targetScore} نقطة يفوز بالشوط</p>
+      </div>
+    `;
+  } else {
+    const rows = (s.players || []).map(p => `<div class="qitem"><span>${esc(p.name)} ${p.setsWon?('🏆x'+p.setsWon):''}</span><strong>${p.score}</strong></div>`).join('') || '<p class="muted">لا يوجد لاعبون بعد</p>';
+    return `<div class="card"><h3>الترتيب</h3><div class="stack">${rows}</div><p class="muted center" style="margin-top:8px;">الهدف: أول من يصل ${s.targetScore} نقطة يفوز بالشوط</p></div>`;
+  }
+}
+
+// ===================== TEAM PLAYER =====================
+function renderTeamGame(){
+  const s = state;
+
+  if (s.phase === 'setEnded' && s.setEndedInfo){ renderSetEndedPlayer(s); return; }
+
+  const myTeamId = session.teamId;
+  const myTeam = s.teams ? s.teams[myTeamId] : null;
+  const iAmWinner = s.buzzWinner && s.buzzWinner.teamId === myTeamId;
+  const canBuzz = s.phase === 'buzzOpen';
+  const canJoker = s.phase === 'ready' && myTeam && !myTeam.jokerUsed;
+
+  app.innerHTML = `
+    <div class="card center">
+      <div class="top-nav">
+        <h3>👥 ${esc(myTeam ? myTeam.name : '')}</h3>
+        <button class="link-btn" id="leave">خروج</button>
+      </div>
+      <p class="muted">أهلاً ${esc(session.playerName)}</p>
+    </div>
+
+    ${renderScoreboardHTML(s)}
+
+    <div class="card center">
+      ${s.currentQuestion && s.currentQuestion.isGolden ? `<p class="pill golden">🏆 كرسي ذهبي! نقاط مضاعفة</p>` : ''}
+      ${s.currentQuestion && s.currentQuestion.text ? `<div class="question-box ${s.currentQuestion.isGolden?'golden':''}">${esc(s.currentQuestion.text)}</div>` : ''}
+
+      ${s.phase === 'buzzOpen' ? `<div class="timer ${s.currentQuestion&&s.currentQuestion.isGolden?'golden':''}" id="pTimer">${s.buzzWindowMs/1000}ث</div>` : ''}
+      ${s.phase === 'buzzed' ? `<div class="timer" id="aTimer">${s.answerWindowMs/1000}ث</div>` : ''}
+
+      <button class="buzz-btn" id="buzzBtn" ${canBuzz? '' : 'disabled'}>اضغط!</button>
+
+      ${s.phase === 'buzzed' ? `<div class="winner-banner">${iAmWinner? '⚡ أنت من ضغط أولاً! جاوب الآن' : '⚡ '+esc(s.buzzWinner.name)+' ضغط أولاً'}</div>` : ''}
+      ${s.phase === 'lobby' || s.phase === 'ready' ? `<p class="muted">في انتظار المنظم لبدء السؤال...</p>` : ''}
+      ${s.phase === 'judged' ? `<p class="muted">في انتظار السؤال التالي...</p>` : ''}
+    </div>
+
+    ${canJoker ? `
+    <div class="card stack">
+      <h3>🃏 الجوكر (مرة واحدة فقط الليلة كلها)</h3>
+      <div class="joker-row">
+        <button class="gold" id="jokerFreeze">❄️ جمّد الفريق الآخر 5 ثواني</button>
+        <button class="gold" id="jokerDouble">✨ ضاعف نقاطي لو صح</button>
+      </div>
+    </div>` : ''}
+  `;
+  document.getElementById('leave').onclick = leaveRoom;
+  const buzzBtn = document.getElementById('buzzBtn');
+  buzzBtn.onclick = () => { buzzBtn.disabled = true; socket.emit('playerBuzz', { code: session.code }, () => {}); };
+
+  const jf = document.getElementById('jokerFreeze');
+  if (jf) jf.onclick = () => socket.emit('teamUseJoker', { code: session.code, teamId: myTeamId, jokerType: 'freeze' }, () => {});
+  const jd = document.getElementById('jokerDouble');
+  if (jd) jd.onclick = () => socket.emit('teamUseJoker', { code: session.code, teamId: myTeamId, jokerType: 'double' }, () => {});
+
+  if (s.phase === 'buzzOpen' && s.buzzWindowEndsAt) countdown(document.getElementById('pTimer'), s.buzzWindowEndsAt);
+  if (s.phase === 'buzzed' && s.answerWindowEndsAt) countdown(document.getElementById('aTimer'), s.answerWindowEndsAt);
+}
+
+function renderSetEndedPlayer(s){
+  const info = s.setEndedInfo;
+  const myTeamId = session.teamId;
+  const won = info.winnerTeam === myTeamId;
+  app.innerHTML = `
+    <div class="card top-nav"><h3>👥 ${esc(session.playerName)}</h3><button class="link-btn" id="leave">خروج</button></div>
+    <div class="set-end-banner">
+      <h2>${won ? '🎉 فريقكم فاز بالشوط!' : '😅 فاز الفريق الآخر بهذا الشوط'}</h2>
+      <p class="muted">النتيجة: ${esc(s.teams.A.name)} ${info.scoreA} — ${info.scoreB} ${esc(s.teams.B.name)}</p>
+    </div>
+    ${renderScoreboardHTML(s)}
+    <p class="muted center">في انتظار المنظم لبدء الشوط التالي...</p>
+  `;
+  document.getElementById('leave').onclick = leaveRoom;
+}
+
+// ===================== INDIVIDUAL PLAYER =====================
+function renderIndividualGame(){
+  const s = state;
+
+  if (s.phase === 'setEnded' && s.setEndedInfo){ renderSetEndedIndividual(s); return; }
+
+  const iAmWinner = s.buzzWinner && s.buzzWinner.clientId === clientId;
+  const canBuzz = s.phase === 'buzzOpen';
+  const board = (s.players||[]).map(p => `<div class="qitem"><span>${esc(p.name)}</span><strong>${p.score}</strong></div>`).join('');
+
+  app.innerHTML = `
+    <div class="card">
+      <div class="top-nav"><h3>🙋 ${esc(session.playerName)}</h3><button class="link-btn" id="leave">خروج</button></div>
+    </div>
+
+    <div class="card center">
+      ${s.currentQuestion && s.currentQuestion.isGolden ? `<p class="pill golden">🏆 كرسي ذهبي! نقاط مضاعفة</p>` : ''}
+      ${s.currentQuestion && s.currentQuestion.text ? `<div class="question-box ${s.currentQuestion.isGolden?'golden':''}">${esc(s.currentQuestion.text)}</div>` : ''}
+
+      ${s.phase === 'buzzOpen' ? `<div class="timer ${s.currentQuestion&&s.currentQuestion.isGolden?'golden':''}" id="pTimer">${s.buzzWindowMs/1000}ث</div>` : ''}
+      ${s.phase === 'buzzed' ? `<div class="timer" id="aTimer">${s.answerWindowMs/1000}ث</div>` : ''}
+
+      <button class="buzz-btn" id="buzzBtn" ${canBuzz? '' : 'disabled'}>اضغط!</button>
+
+      ${s.phase === 'buzzed' ? `<div class="winner-banner">${iAmWinner? '⚡ أنت من ضغط أولاً! جاوب الآن' : '⚡ '+esc(s.buzzWinner.name)+' ضغط أولاً'}</div>` : ''}
+      ${s.phase === 'lobby' || s.phase === 'ready' ? `<p class="muted">في انتظار المنظم لبدء السؤال...</p>` : ''}
+    </div>
+
+    <div class="card"><h3>الترتيب</h3><div class="stack">${board || '<p class="muted">لا يوجد لاعبون بعد</p>'}</div></div>
+  `;
+  document.getElementById('leave').onclick = leaveRoom;
+  const buzzBtn = document.getElementById('buzzBtn');
+  buzzBtn.onclick = () => { buzzBtn.disabled = true; socket.emit('playerBuzz', { code: session.code }, () => {}); };
+  if (s.phase === 'buzzOpen' && s.buzzWindowEndsAt) countdown(document.getElementById('pTimer'), s.buzzWindowEndsAt);
+  if (s.phase === 'buzzed' && s.answerWindowEndsAt) countdown(document.getElementById('aTimer'), s.answerWindowEndsAt);
+}
+
+function renderSetEndedIndividual(s){
+  const info = s.setEndedInfo;
+  const iWon = info.winnerPlayer === session.playerName;
+  app.innerHTML = `
+    <div class="card top-nav"><h3>🙋 ${esc(session.playerName)}</h3><button class="link-btn" id="leave">خروج</button></div>
+    <div class="set-end-banner"><h2>${iWon ? '🎉 أنت الفائز بهذا الشوط!' : '🏆 فاز ' + esc(info.winnerPlayer) + ' بهذا الشوط'}</h2></div>
+    <div class="card"><h3>الترتيب</h3><div class="stack">${(s.players||[]).map(p => `<div class="qitem"><span>${esc(p.name)}</span><strong>${p.score}</strong></div>`).join('')}</div></div>
+    <p class="muted center">في انتظار المنظم لبدء الشوط التالي...</p>
+  `;
+  document.getElementById('leave').onclick = leaveRoom;
+}
+
+render();
+</script>
+</body>
+</html>

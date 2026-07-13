@@ -1,0 +1,1524 @@
+{
+  "easy": [
+    {
+      "q": "What is the capital of Egypt?",
+      "a": "Cairo"
+    },
+    {
+      "q": "How many days are in a week?",
+      "a": "7"
+    },
+    {
+      "q": "Largest planet?",
+      "a": "Jupiter"
+    },
+    {
+      "q": "Planet we live on?",
+      "a": "Earth"
+    },
+    {
+      "q": "Ship of the desert?",
+      "a": "Camel"
+    },
+    {
+      "q": "Continents?",
+      "a": "7"
+    },
+    {
+      "q": "Fastest land animal?",
+      "a": "Cheetah"
+    },
+    {
+      "q": "Emerald color?",
+      "a": "Green"
+    },
+    {
+      "q": "Inventor of light bulb?",
+      "a": "Thomas Edison"
+    },
+    {
+      "q": "Longest river?",
+      "a": "Nile"
+    },
+    {
+      "q": "Sides of triangle?",
+      "a": "3"
+    },
+    {
+      "q": "Gas we breathe?",
+      "a": "Oxygen"
+    },
+    {
+      "q": "Largest continent?",
+      "a": "Asia"
+    },
+    {
+      "q": "Painter of Mona Lisa?",
+      "a": "Leonardo da Vinci"
+    },
+    {
+      "q": "Currency of Japan?",
+      "a": "Yen"
+    },
+    {
+      "q": "Planets in solar system?",
+      "a": "8"
+    },
+    {
+      "q": "Largest ocean?",
+      "a": "Pacific"
+    },
+    {
+      "q": "King of jungle?",
+      "a": "Lion"
+    },
+    {
+      "q": "Red planet?",
+      "a": "Mars"
+    },
+    {
+      "q": "Hours in a day?",
+      "a": "24"
+    },
+    {
+      "q": "Largest country?",
+      "a": "Russia"
+    },
+    {
+      "q": "Symbol O?",
+      "a": "Oxygen"
+    },
+    {
+      "q": "Season leaves fall?",
+      "a": "Autumn"
+    },
+    {
+      "q": "First man on moon?",
+      "a": "Neil Armstrong"
+    },
+    {
+      "q": "Official language of Brazil?",
+      "a": "Portuguese"
+    },
+    {
+      "q": "Adult teeth?",
+      "a": "32"
+    },
+    {
+      "q": "Sea between Africa and Europe?",
+      "a": "Mediterranean"
+    },
+    {
+      "q": "Smallest continent?",
+      "a": "Australia"
+    },
+    {
+      "q": "Closest planet to sun?",
+      "a": "Mercury"
+    },
+    {
+      "q": "Rainbow colors?",
+      "a": "7"
+    },
+    {
+      "q": "Capital of France?",
+      "a": "Paris"
+    },
+    {
+      "q": "Capital of Italy?",
+      "a": "Rome"
+    },
+    {
+      "q": "Capital of Spain?",
+      "a": "Madrid"
+    },
+    {
+      "q": "Capital of Germany?",
+      "a": "Berlin"
+    },
+    {
+      "q": "Capital of the United Kingdom?",
+      "a": "London"
+    },
+    {
+      "q": "Capital of Russia?",
+      "a": "Moscow"
+    },
+    {
+      "q": "Capital of China?",
+      "a": "Beijing"
+    },
+    {
+      "q": "Capital of India?",
+      "a": "New Delhi"
+    },
+    {
+      "q": "Capital of the USA?",
+      "a": "Washington, D.C."
+    },
+    {
+      "q": "Color of the sky on a clear day?",
+      "a": "Blue"
+    },
+    {
+      "q": "Color of grass?",
+      "a": "Green"
+    },
+    {
+      "q": "Number of legs a spider has?",
+      "a": "8"
+    },
+    {
+      "q": "Number of legs an insect has?",
+      "a": "6"
+    },
+    {
+      "q": "Sound a dog makes?",
+      "a": "Bark"
+    },
+    {
+      "q": "Sound a cat makes?",
+      "a": "Meow"
+    },
+    {
+      "q": "Animal known as man\\'s best friend?",
+      "a": "Dog"
+    },
+    {
+      "q": "Fruit said to \\\"keep the doctor away\\\"?",
+      "a": "Apple"
+    },
+    {
+      "q": "Shape with 4 equal sides?",
+      "a": "Square"
+    },
+    {
+      "q": "Number of sides a square has?",
+      "a": "4"
+    },
+    {
+      "q": "Number of months in a year?",
+      "a": "12"
+    },
+    {
+      "q": "Number of weeks in a year?",
+      "a": "52"
+    },
+    {
+      "q": "Number of minutes in an hour?",
+      "a": "60"
+    },
+    {
+      "q": "Number of seconds in a minute?",
+      "a": "60"
+    },
+    {
+      "q": "Frozen form of water?",
+      "a": "Ice"
+    },
+    {
+      "q": "Gas plants release during photosynthesis?",
+      "a": "Oxygen"
+    },
+    {
+      "q": "Star at the center of our solar system?",
+      "a": "The Sun"
+    },
+    {
+      "q": "Earth\\'s natural satellite?",
+      "a": "The Moon"
+    },
+    {
+      "q": "Insect that makes honey?",
+      "a": "Bee"
+    },
+    {
+      "q": "Flightless bird that lives in Antarctica?",
+      "a": "Penguin"
+    },
+    {
+      "q": "Tallest animal in the world?",
+      "a": "Giraffe"
+    },
+    {
+      "q": "Largest mammal in the world?",
+      "a": "Blue whale"
+    },
+    {
+      "q": "Color of a ripe banana?",
+      "a": "Yellow"
+    },
+    {
+      "q": "Color of blood?",
+      "a": "Red"
+    },
+    {
+      "q": "Number of primary colors?",
+      "a": "3"
+    },
+    {
+      "q": "Number of players on a basketball team on court?",
+      "a": "5"
+    },
+    {
+      "q": "Number of players on a volleyball team on court?",
+      "a": "6"
+    },
+    {
+      "q": "Sport played at Wimbledon?",
+      "a": "Tennis"
+    },
+    {
+      "q": "Sport where you shoot hoops?",
+      "a": "Basketball"
+    },
+    {
+      "q": "Country famous for pizza and pasta?",
+      "a": "Italy"
+    },
+    {
+      "q": "Country famous for the Great Wall?",
+      "a": "China"
+    },
+    {
+      "q": "Country famous for the Eiffel Tower?",
+      "a": "France"
+    },
+    {
+      "q": "Country famous for the Pyramids of Giza?",
+      "a": "Egypt"
+    },
+    {
+      "q": "Continent Egypt is located in?",
+      "a": "Africa"
+    },
+    {
+      "q": "Ocean between America and Europe?",
+      "a": "Atlantic"
+    },
+    {
+      "q": "Shape of the Earth?",
+      "a": "Sphere (round)"
+    },
+    {
+      "q": "Language spoken in France?",
+      "a": "French"
+    },
+    {
+      "q": "Language spoken in Spain?",
+      "a": "Spanish"
+    },
+    {
+      "q": "Language spoken in Germany?",
+      "a": "German"
+    },
+    {
+      "q": "Main language spoken in Egypt?",
+      "a": "Arabic"
+    },
+    {
+      "q": "Currency used in the USA?",
+      "a": "Dollar"
+    },
+    {
+      "q": "Currency used in Egypt?",
+      "a": "Egyptian Pound"
+    },
+    {
+      "q": "Metal that is attracted to magnets?",
+      "a": "Iron"
+    },
+    {
+      "q": "Organ that pumps blood?",
+      "a": "Heart"
+    },
+    {
+      "q": "Organ used for breathing?",
+      "a": "Lungs"
+    },
+    {
+      "q": "Number of fingers on one hand?",
+      "a": "5"
+    },
+    {
+      "q": "Number of toes on one foot?",
+      "a": "5"
+    },
+    {
+      "q": "Sense organ used for seeing?",
+      "a": "Eyes"
+    },
+    {
+      "q": "Sense organ used for hearing?",
+      "a": "Ears"
+    },
+    {
+      "q": "Sense organ used for smelling?",
+      "a": "Nose"
+    },
+    {
+      "q": "Season that comes after winter?",
+      "a": "Spring"
+    },
+    {
+      "q": "Season that comes after summer?",
+      "a": "Autumn (Fall)"
+    },
+    {
+      "q": "Day that comes after Monday?",
+      "a": "Tuesday"
+    },
+    {
+      "q": "Last month of the year?",
+      "a": "December"
+    },
+    {
+      "q": "First month of the year?",
+      "a": "January"
+    },
+    {
+      "q": "Shape of a stop sign?",
+      "a": "Octagon"
+    },
+    {
+      "q": "Number of sides an octagon has?",
+      "a": "8"
+    },
+    {
+      "q": "Number of sides a hexagon has?",
+      "a": "6"
+    },
+    {
+      "q": "Animal that says \\\"moo\\\"?",
+      "a": "Cow"
+    },
+    {
+      "q": "Animal that says \\\"oink\\\"?",
+      "a": "Pig"
+    },
+    {
+      "q": "Baby dog called?",
+      "a": "Puppy"
+    },
+    {
+      "q": "Baby cat called?",
+      "a": "Kitten"
+    },
+    {
+      "q": "Baby cow called?",
+      "a": "Calf"
+    },
+    {
+      "q": "Baby sheep called?",
+      "a": "Lamb"
+    },
+    {
+      "q": "Place where books are borrowed?",
+      "a": "Library"
+    },
+    {
+      "q": "Place where you buy medicine?",
+      "a": "Pharmacy"
+    },
+    {
+      "q": "Place where planes take off and land?",
+      "a": "Airport"
+    },
+    {
+      "q": "Vehicle that flies in the sky?",
+      "a": "Airplane"
+    },
+    {
+      "q": "Vehicle that travels on rails?",
+      "a": "Train"
+    },
+    {
+      "q": "Which continent is the Sahara Desert located on?",
+      "a": "Africa"
+    },
+    {
+      "q": "Number of holes played in a standard round of golf?",
+      "a": "18"
+    },
+    {
+      "q": "Color of the sun as it appears from Earth?",
+      "a": "Yellow"
+    },
+    {
+      "q": "Fruit that is orange-colored and citrus?",
+      "a": "Orange"
+    },
+    {
+      "q": "Vegetable known for making you cry when cut?",
+      "a": "Onion"
+    },
+    {
+      "q": "Reptile with a hard protective shell?",
+      "a": "Turtle"
+    },
+    {
+      "q": "Largest bird in the world?",
+      "a": "Ostrich"
+    },
+    {
+      "q": "Number of wheels on a standard bicycle?",
+      "a": "2"
+    },
+    {
+      "q": "Number of wheels on a standard car?",
+      "a": "4"
+    },
+    {
+      "q": "Instrument used to tell time?",
+      "a": "Clock"
+    },
+    {
+      "q": "Instrument used to measure temperature?",
+      "a": "Thermometer"
+    },
+    {
+      "q": "Color the ocean typically appears?",
+      "a": "Blue"
+    },
+    {
+      "q": "Shape of a football (soccer ball)?",
+      "a": "Round (sphere)"
+    },
+    {
+      "q": "Utensil used to eat soup?",
+      "a": "Spoon"
+    },
+    {
+      "q": "Popular hot drink made from roasted beans?",
+      "a": "Coffee"
+    },
+    {
+      "q": "Popular drink made from dried leaves?",
+      "a": "Tea"
+    },
+    {
+      "q": "Frozen dessert usually eaten in summer?",
+      "a": "Ice cream"
+    },
+    {
+      "q": "Number of days in a leap year?",
+      "a": "366"
+    },
+    {
+      "q": "Number of days in a normal (non-leap) year?",
+      "a": "365"
+    },
+    {
+      "q": "Animal that gives us milk on most farms?",
+      "a": "Cow"
+    },
+    {
+      "q": "Bird that delivers a loud crow at sunrise on farms?",
+      "a": "Rooster"
+    }
+  ],
+  "medium": [
+    {
+      "q": "Capital of Australia?",
+      "a": "Canberra"
+    },
+    {
+      "q": "Fe symbol?",
+      "a": "Iron"
+    },
+    {
+      "q": "Bones in adult body?",
+      "a": "206"
+    },
+    {
+      "q": "Author of Les Misérables?",
+      "a": "Victor Hugo"
+    },
+    {
+      "q": "Largest hot desert?",
+      "a": "Sahara"
+    },
+    {
+      "q": "Fastest bird?",
+      "a": "Peregrine Falcon"
+    },
+    {
+      "q": "Istanbul is in?",
+      "a": "Turkey"
+    },
+    {
+      "q": "Highest mountain?",
+      "a": "Mount Everest"
+    },
+    {
+      "q": "WWII ended?",
+      "a": "1945"
+    },
+    {
+      "q": "Strait between Asia and North America?",
+      "a": "Bering Strait"
+    },
+    {
+      "q": "Largest Arab country by area?",
+      "a": "Algeria"
+    },
+    {
+      "q": "Discovered gravity?",
+      "a": "Isaac Newton"
+    },
+    {
+      "q": "UK currency?",
+      "a": "Pound Sterling"
+    },
+    {
+      "q": "Players on football team?",
+      "a": "11"
+    },
+    {
+      "q": "Largest island?",
+      "a": "Greenland"
+    },
+    {
+      "q": "Capital of Canada?",
+      "a": "Ottawa"
+    },
+    {
+      "q": "First US president?",
+      "a": "George Washington"
+    },
+    {
+      "q": "Most dense planet?",
+      "a": "Earth"
+    },
+    {
+      "q": "Capital of Morocco?",
+      "a": "Rabat"
+    },
+    {
+      "q": "English letters?",
+      "a": "26"
+    },
+    {
+      "q": "National animal of Australia?",
+      "a": "Kangaroo"
+    },
+    {
+      "q": "Author of The Prince?",
+      "a": "Niccolò Machiavelli"
+    },
+    {
+      "q": "Deepest ocean point?",
+      "a": "Mariana Trench"
+    },
+    {
+      "q": "Smallest country?",
+      "a": "Vatican City"
+    },
+    {
+      "q": "Capital of Switzerland?",
+      "a": "Bern"
+    },
+    {
+      "q": "Liquid metal?",
+      "a": "Mercury"
+    },
+    {
+      "q": "Peru continent?",
+      "a": "South America"
+    },
+    {
+      "q": "Largest waterfall by flow?",
+      "a": "Inga Falls"
+    },
+    {
+      "q": "Guitar strings?",
+      "a": "6"
+    },
+    {
+      "q": "Most abundant atmospheric gas?",
+      "a": "Nitrogen"
+    },
+    {
+      "q": "Capital of Japan?",
+      "a": "Tokyo"
+    },
+    {
+      "q": "Capital of South Korea?",
+      "a": "Seoul"
+    },
+    {
+      "q": "Capital of Brazil?",
+      "a": "Brasília"
+    },
+    {
+      "q": "Capital of Argentina?",
+      "a": "Buenos Aires"
+    },
+    {
+      "q": "Capital of Greece?",
+      "a": "Athens"
+    },
+    {
+      "q": "Capital of Portugal?",
+      "a": "Lisbon"
+    },
+    {
+      "q": "Capital of Sweden?",
+      "a": "Stockholm"
+    },
+    {
+      "q": "Capital of Norway?",
+      "a": "Oslo"
+    },
+    {
+      "q": "Capital of Poland?",
+      "a": "Warsaw"
+    },
+    {
+      "q": "Capital of Thailand?",
+      "a": "Bangkok"
+    },
+    {
+      "q": "Chemical symbol for Gold?",
+      "a": "Au"
+    },
+    {
+      "q": "Chemical symbol for Sodium?",
+      "a": "Na"
+    },
+    {
+      "q": "Chemical symbol for Potassium?",
+      "a": "K"
+    },
+    {
+      "q": "Chemical symbol for Lead?",
+      "a": "Pb"
+    },
+    {
+      "q": "Chemical symbol for Copper?",
+      "a": "Cu"
+    },
+    {
+      "q": "Number of chromosomes in a human cell?",
+      "a": "46"
+    },
+    {
+      "q": "Powerhouse of the cell?",
+      "a": "Mitochondria"
+    },
+    {
+      "q": "Planet known as the \\\"Morning Star\\\"?",
+      "a": "Venus"
+    },
+    {
+      "q": "Smallest planet in the solar system?",
+      "a": "Mercury"
+    },
+    {
+      "q": "Study of earthquakes called?",
+      "a": "Seismology"
+    },
+    {
+      "q": "Study of weather called?",
+      "a": "Meteorology"
+    },
+    {
+      "q": "Largest freshwater lake by volume in the world?",
+      "a": "Lake Baikal"
+    },
+    {
+      "q": "Longest river in North America?",
+      "a": "Missouri River"
+    },
+    {
+      "q": "Largest bay in the world?",
+      "a": "Bay of Bengal"
+    },
+    {
+      "q": "Sport commonly known as \\\"ping pong\\\"?",
+      "a": "Table tennis"
+    },
+    {
+      "q": "Number of players per side on the ice in an ice hockey game?",
+      "a": "6"
+    },
+    {
+      "q": "Largest peninsula in the world?",
+      "a": "Arabian Peninsula"
+    },
+    {
+      "q": "Number of Grand Slam tennis tournaments held each year?",
+      "a": "4"
+    },
+    {
+      "q": "Sport played at the Masters Tournament?",
+      "a": "Golf"
+    },
+    {
+      "q": "Currency of India?",
+      "a": "Rupee"
+    },
+    {
+      "q": "Currency of China?",
+      "a": "Yuan (Renminbi)"
+    },
+    {
+      "q": "Currency of Russia?",
+      "a": "Ruble"
+    },
+    {
+      "q": "Currency of Turkey?",
+      "a": "Lira"
+    },
+    {
+      "q": "Longest wall built by humans?",
+      "a": "Great Wall of China"
+    },
+    {
+      "q": "Country where the Taj Mahal is located?",
+      "a": "India"
+    },
+    {
+      "q": "Country where the Colosseum is located?",
+      "a": "Italy"
+    },
+    {
+      "q": "Country where Petra is located?",
+      "a": "Jordan"
+    },
+    {
+      "q": "Country where the Great Barrier Reef is located?",
+      "a": "Australia"
+    },
+    {
+      "q": "Longest mountain range in the world?",
+      "a": "Andes"
+    },
+    {
+      "q": "Largest coral reef system in the world?",
+      "a": "Great Barrier Reef"
+    },
+    {
+      "q": "Largest lake in Africa?",
+      "a": "Lake Victoria"
+    },
+    {
+      "q": "Largest rainforest in the world?",
+      "a": "Amazon Rainforest"
+    },
+    {
+      "q": "River that flows through London?",
+      "a": "Thames"
+    },
+    {
+      "q": "River that flows through Paris?",
+      "a": "Seine"
+    },
+    {
+      "q": "Mountain range separating Europe and Asia?",
+      "a": "Ural Mountains"
+    },
+    {
+      "q": "Number of bones in the human hand?",
+      "a": "27"
+    },
+    {
+      "q": "Largest organ in the human body?",
+      "a": "Skin"
+    },
+    {
+      "q": "Number of chambers in the human heart?",
+      "a": "4"
+    },
+    {
+      "q": "Gas used in balloons that makes them float?",
+      "a": "Helium"
+    },
+    {
+      "q": "Element with atomic number 1?",
+      "a": "Hydrogen"
+    },
+    {
+      "q": "Element with atomic number 6?",
+      "a": "Carbon"
+    },
+    {
+      "q": "Hardest natural substance on Earth?",
+      "a": "Diamond"
+    },
+    {
+      "q": "Approximate speed of light per second?",
+      "a": "300,000 km/s"
+    },
+    {
+      "q": "Chemical formula for water?",
+      "a": "H2O"
+    },
+    {
+      "q": "Approximate number of bones a baby is born with?",
+      "a": "About 300"
+    },
+    {
+      "q": "Largest inland sea in the world (a saltwater lake)?",
+      "a": "Caspian Sea"
+    },
+    {
+      "q": "Longest-running annual cycling race in the world?",
+      "a": "Tour de France"
+    },
+    {
+      "q": "Number of players on a field hockey team on the field?",
+      "a": "11"
+    },
+    {
+      "q": "Second-longest river in Africa, after the Nile?",
+      "a": "Congo River"
+    },
+    {
+      "q": "Ancient Egyptian writing system?",
+      "a": "Hieroglyphics"
+    },
+    {
+      "q": "Material ancient Egyptians used to write on?",
+      "a": "Papyrus"
+    },
+    {
+      "q": "Number of main pyramids in the Giza pyramid complex?",
+      "a": "3"
+    },
+    {
+      "q": "Number of rings on the Olympic flag?",
+      "a": "5"
+    },
+    {
+      "q": "City that hosted the first modern Olympic Games (1896)?",
+      "a": "Athens"
+    },
+    {
+      "q": "Country that won the first FIFA World Cup in 1930?",
+      "a": "Uruguay"
+    },
+    {
+      "q": "Number of players on a cricket team?",
+      "a": "11"
+    },
+    {
+      "q": "Number of players on a rugby union team?",
+      "a": "15"
+    },
+    {
+      "q": "Tennis Grand Slam tournament played on grass?",
+      "a": "Wimbledon"
+    },
+    {
+      "q": "Country that hosted the 2016 Summer Olympics?",
+      "a": "Brazil"
+    },
+    {
+      "q": "Country that hosted the 2022 FIFA World Cup?",
+      "a": "Qatar"
+    },
+    {
+      "q": "Currency used by most European Union countries?",
+      "a": "Euro"
+    },
+    {
+      "q": "Number of countries that make up the United Kingdom?",
+      "a": "4"
+    },
+    {
+      "q": "Countries sharing the longest international border?",
+      "a": "USA and Canada"
+    },
+    {
+      "q": "Smallest ocean in the world?",
+      "a": "Arctic Ocean"
+    },
+    {
+      "q": "Sea located between Australia and New Zealand?",
+      "a": "Tasman Sea"
+    },
+    {
+      "q": "African country formerly known as Abyssinia?",
+      "a": "Ethiopia"
+    },
+    {
+      "q": "African country known as the \\\"Rainbow Nation\\\"?",
+      "a": "South Africa"
+    },
+    {
+      "q": "First country to grant women the right to vote nationally?",
+      "a": "New Zealand"
+    },
+    {
+      "q": "Ancient Wonder of the World still standing today?",
+      "a": "Great Pyramid of Giza"
+    },
+    {
+      "q": "Number of Wonders of the Ancient World?",
+      "a": "7"
+    },
+    {
+      "q": "Language with the most native speakers worldwide?",
+      "a": "Mandarin Chinese"
+    },
+    {
+      "q": "Most widely spoken second language in the world?",
+      "a": "English"
+    },
+    {
+      "q": "Largest religion in the world by number of followers?",
+      "a": "Christianity"
+    },
+    {
+      "q": "Second-largest religion in the world by followers?",
+      "a": "Islam"
+    },
+    {
+      "q": "Holy book of Islam?",
+      "a": "The Quran"
+    },
+    {
+      "q": "Holy city for Judaism, Christianity, and Islam?",
+      "a": "Jerusalem"
+    },
+    {
+      "q": "Number of Pillars of Islam?",
+      "a": "5"
+    },
+    {
+      "q": "Number of stars on the flag of the United States?",
+      "a": "50"
+    },
+    {
+      "q": "Number of stripes on the US flag?",
+      "a": "13"
+    },
+    {
+      "q": "Country known as the \\\"Land of the Rising Sun\\\"?",
+      "a": "Japan"
+    },
+    {
+      "q": "Country known as the \\\"Land of a Thousand Hills\\\"?",
+      "a": "Rwanda"
+    },
+    {
+      "q": "National sport of Japan?",
+      "a": "Sumo wrestling"
+    },
+    {
+      "q": "National sport of the USA?",
+      "a": "Baseball"
+    },
+    {
+      "q": "Italian city famously built on canals?",
+      "a": "Venice"
+    },
+    {
+      "q": "City known as \\\"The Big Apple\\\"?",
+      "a": "New York City"
+    },
+    {
+      "q": "Egyptian football club with the most Egyptian league titles?",
+      "a": "Al Ahly"
+    },
+    {
+      "q": "Number of Africa Cup of Nations titles won by Egypt (a record)?",
+      "a": "7"
+    },
+    {
+      "q": "Number of countries that share a land border with Egypt?",
+      "a": "4"
+    }
+  ],
+  "hard": [
+    {
+      "q": "Atomic number 74?",
+      "a": "Tungsten"
+    },
+    {
+      "q": "Oldest operating university?",
+      "a": "University of al-Qarawiyyin"
+    },
+    {
+      "q": "Bones in skull?",
+      "a": "22"
+    },
+    {
+      "q": "Deepest sea?",
+      "a": "Philippine Sea"
+    },
+    {
+      "q": "Laws of planetary motion?",
+      "a": "Johannes Kepler"
+    },
+    {
+      "q": "Capital of Kazakhstan?",
+      "a": "Astana"
+    },
+    {
+      "q": "Longest river in Europe?",
+      "a": "Volga"
+    },
+    {
+      "q": "Largest moon?",
+      "a": "Ganymede"
+    },
+    {
+      "q": "Battle ending Napoleon?",
+      "a": "Waterloo"
+    },
+    {
+      "q": "Country with most time zones?",
+      "a": "France"
+    },
+    {
+      "q": "Author of On the Origin of Species?",
+      "a": "Charles Darwin"
+    },
+    {
+      "q": "Most abundant element in universe?",
+      "a": "Hydrogen"
+    },
+    {
+      "q": "Currency of Hungary?",
+      "a": "Forint"
+    },
+    {
+      "q": "Strait linking Black Sea and Sea of Marmara?",
+      "a": "Bosporus"
+    },
+    {
+      "q": "Approximate muscles in body?",
+      "a": "About 600"
+    },
+    {
+      "q": "First artificial satellite?",
+      "a": "Sputnik 1"
+    },
+    {
+      "q": "Capital of Mongolia?",
+      "a": "Ulaanbaatar"
+    },
+    {
+      "q": "Discovered penicillin?",
+      "a": "Alexander Fleming"
+    },
+    {
+      "q": "Largest freshwater lake by area?",
+      "a": "Lake Superior"
+    },
+    {
+      "q": "Highest waterfall?",
+      "a": "Angel Falls"
+    },
+    {
+      "q": "Oldest pyramid in Egypt?",
+      "a": "Step Pyramid of Djoser"
+    },
+    {
+      "q": "Sides of pentagon?",
+      "a": "5"
+    },
+    {
+      "q": "Ag symbol?",
+      "a": "Silver"
+    },
+    {
+      "q": "Painter of Starry Night?",
+      "a": "Vincent van Gogh"
+    },
+    {
+      "q": "Planet with most known moons?",
+      "a": "Saturn"
+    },
+    {
+      "q": "Sea between Saudi Arabia and Sudan?",
+      "a": "Red Sea"
+    },
+    {
+      "q": "Machu Picchu country?",
+      "a": "Peru"
+    },
+    {
+      "q": "Organ producing insulin?",
+      "a": "Pancreas"
+    },
+    {
+      "q": "Laughing gas?",
+      "a": "Nitrous oxide"
+    },
+    {
+      "q": "Berlin Wall fell?",
+      "a": "1989"
+    },
+    {
+      "q": "Capital of Iceland?",
+      "a": "Reykjavik"
+    },
+    {
+      "q": "Capital of Finland?",
+      "a": "Helsinki"
+    },
+    {
+      "q": "Capital of Denmark?",
+      "a": "Copenhagen"
+    },
+    {
+      "q": "Capital of Austria?",
+      "a": "Vienna"
+    },
+    {
+      "q": "Capital of the Czech Republic?",
+      "a": "Prague"
+    },
+    {
+      "q": "Capital of Romania?",
+      "a": "Bucharest"
+    },
+    {
+      "q": "Capital of Bulgaria?",
+      "a": "Sofia"
+    },
+    {
+      "q": "Capital of Croatia?",
+      "a": "Zagreb"
+    },
+    {
+      "q": "Capital of Peru?",
+      "a": "Lima"
+    },
+    {
+      "q": "Capital of Chile?",
+      "a": "Santiago"
+    },
+    {
+      "q": "Capital of Colombia?",
+      "a": "Bogotá"
+    },
+    {
+      "q": "Capital of Venezuela?",
+      "a": "Caracas"
+    },
+    {
+      "q": "Capital of Nigeria?",
+      "a": "Abuja"
+    },
+    {
+      "q": "Capital of Kenya?",
+      "a": "Nairobi"
+    },
+    {
+      "q": "Capital of Ethiopia?",
+      "a": "Addis Ababa"
+    },
+    {
+      "q": "Capital of Algeria?",
+      "a": "Algiers"
+    },
+    {
+      "q": "Capital of Libya?",
+      "a": "Tripoli"
+    },
+    {
+      "q": "Capital of Sudan?",
+      "a": "Khartoum"
+    },
+    {
+      "q": "Capital of Iraq?",
+      "a": "Baghdad"
+    },
+    {
+      "q": "Capital of Iran?",
+      "a": "Tehran"
+    },
+    {
+      "q": "Chemical symbol for Tin?",
+      "a": "Sn"
+    },
+    {
+      "q": "Chemical symbol for Antimony?",
+      "a": "Sb"
+    },
+    {
+      "q": "Atomic number of Carbon?",
+      "a": "6"
+    },
+    {
+      "q": "Atomic number of Oxygen?",
+      "a": "8"
+    },
+    {
+      "q": "Atomic number of Gold?",
+      "a": "79"
+    },
+    {
+      "q": "Element with the chemical symbol \\\"Pb\\\"?",
+      "a": "Lead"
+    },
+    {
+      "q": "Number of protons in a Helium atom?",
+      "a": "2"
+    },
+    {
+      "q": "Densest naturally occurring element on Earth?",
+      "a": "Osmium"
+    },
+    {
+      "q": "Longest river located entirely in Australia?",
+      "a": "Murray River"
+    },
+    {
+      "q": "Largest canyon in the world by volume?",
+      "a": "Grand Canyon"
+    },
+    {
+      "q": "Only rock that can float on water?",
+      "a": "Pumice"
+    },
+    {
+      "q": "Largest salt flat in the world?",
+      "a": "Salar de Uyuni"
+    },
+    {
+      "q": "Number of time zones that Russia spans?",
+      "a": "11"
+    },
+    {
+      "q": "Number of major tectonic plates that make up Earth\\'s crust?",
+      "a": "7"
+    },
+    {
+      "q": "Capital of the Byzantine Empire?",
+      "a": "Constantinople"
+    },
+    {
+      "q": "Number of countries on the African continent?",
+      "a": "54"
+    },
+    {
+      "q": "Defensive wall built by the Romans across northern Britain?",
+      "a": "Hadrian\\'s Wall"
+    },
+    {
+      "q": "Treaty that officially ended World War I?",
+      "a": "Treaty of Versailles"
+    },
+    {
+      "q": "Year World War I began?",
+      "a": "1914"
+    },
+    {
+      "q": "Year the Titanic sank?",
+      "a": "1912"
+    },
+    {
+      "q": "Year the French Revolution began?",
+      "a": "1789"
+    },
+    {
+      "q": "Only continent through which every line of longitude passes?",
+      "a": "Antarctica"
+    },
+    {
+      "q": "Country with the greatest number of islands in the world?",
+      "a": "Sweden"
+    },
+    {
+      "q": "Number of official languages of Switzerland?",
+      "a": "4"
+    },
+    {
+      "q": "Ancient wonder that stood as a lighthouse in Alexandria, Egypt?",
+      "a": "Lighthouse of Alexandria"
+    },
+    {
+      "q": "Longest river in Asia?",
+      "a": "Yangtze River"
+    },
+    {
+      "q": "Longest river in South America?",
+      "a": "Amazon River"
+    },
+    {
+      "q": "Highest mountain in Africa?",
+      "a": "Mount Kilimanjaro"
+    },
+    {
+      "q": "Highest mountain in South America?",
+      "a": "Aconcagua"
+    },
+    {
+      "q": "Highest mountain in North America?",
+      "a": "Denali"
+    },
+    {
+      "q": "Largest desert in the world including cold deserts?",
+      "a": "Antarctic Desert"
+    },
+    {
+      "q": "Largest known volcano in the solar system, located on Mars?",
+      "a": "Olympus Mons"
+    },
+    {
+      "q": "Largest volcano on Earth?",
+      "a": "Mauna Loa"
+    },
+    {
+      "q": "Country with the most active volcanoes?",
+      "a": "Indonesia"
+    },
+    {
+      "q": "Country with the longest coastline in the world?",
+      "a": "Canada"
+    },
+    {
+      "q": "Country with the most natural lakes in the world?",
+      "a": "Canada"
+    },
+    {
+      "q": "Smallest independent island nation in Africa?",
+      "a": "Seychelles"
+    },
+    {
+      "q": "African country with more pyramids than Egypt?",
+      "a": "Sudan"
+    },
+    {
+      "q": "Largest sand desert located in Australia?",
+      "a": "Great Victoria Desert"
+    },
+    {
+      "q": "Largest gulf in the world?",
+      "a": "Gulf of Mexico"
+    },
+    {
+      "q": "Country that gifted the Statue of Liberty to the USA?",
+      "a": "France"
+    },
+    {
+      "q": "Tallest waterfall in North America?",
+      "a": "Yosemite Falls"
+    },
+    {
+      "q": "Number of countries that share a land border with Germany?",
+      "a": "9"
+    },
+    {
+      "q": "Longest mapped cave system in the world?",
+      "a": "Mammoth Cave"
+    },
+    {
+      "q": "Number of keys on a standard piano?",
+      "a": "88"
+    },
+    {
+      "q": "Number of squares on a chessboard?",
+      "a": "64"
+    },
+    {
+      "q": "Number of pieces each player starts with in chess?",
+      "a": "16"
+    },
+    {
+      "q": "Musical, one of the longest-running shows in Broadway history?",
+      "a": "The Phantom of the Opera"
+    },
+    {
+      "q": "Fastest fish in the ocean?",
+      "a": "Sailfish"
+    },
+    {
+      "q": "Largest hot desert in the Southern Hemisphere?",
+      "a": "Kalahari Desert"
+    },
+    {
+      "q": "Number of vertebrae in the human spine?",
+      "a": "33"
+    },
+    {
+      "q": "Canal that connects the Mediterranean Sea and the Red Sea?",
+      "a": "Suez Canal"
+    },
+    {
+      "q": "Ancient Egyptian capital city during the New Kingdom period?",
+      "a": "Thebes"
+    },
+    {
+      "q": "Ancient writing system the Rosetta Stone helped decipher?",
+      "a": "Egyptian hieroglyphics"
+    },
+    {
+      "q": "Museum where the Rosetta Stone is currently kept?",
+      "a": "The British Museum"
+    },
+    {
+      "q": "Tallest building in the world as of the 2020s?",
+      "a": "Burj Khalifa"
+    },
+    {
+      "q": "Country where the Burj Khalifa is located?",
+      "a": "United Arab Emirates"
+    },
+    {
+      "q": "Longest venomous snake in the world?",
+      "a": "King Cobra"
+    },
+    {
+      "q": "Largest species of shark in the world?",
+      "a": "Whale shark"
+    },
+    {
+      "q": "Only mammal capable of true, sustained flight?",
+      "a": "Bat"
+    },
+    {
+      "q": "Largest living rodent in the world?",
+      "a": "Capybara"
+    },
+    {
+      "q": "Land animal with the largest ears?",
+      "a": "African elephant"
+    },
+    {
+      "q": "Smallest bone in the human body?",
+      "a": "Stapes (in the ear)"
+    },
+    {
+      "q": "Largest bone in the human body?",
+      "a": "Femur"
+    },
+    {
+      "q": "Gland often called the \\\"master gland\\\" of the human body?",
+      "a": "Pituitary gland"
+    },
+    {
+      "q": "Number of basic taste sensations commonly recognized?",
+      "a": "5"
+    },
+    {
+      "q": "Layer of the Earth, beneath the mantle, that is liquid?",
+      "a": "Outer core"
+    },
+    {
+      "q": "Number of hearts an octopus has?",
+      "a": "3"
+    },
+    {
+      "q": "Only planet in our solar system that rotates on its side?",
+      "a": "Uranus"
+    },
+    {
+      "q": "Longest continuous mountain range entirely in one country (USA)?",
+      "a": "Rocky Mountains"
+    },
+    {
+      "q": "First country in the world to use paper money?",
+      "a": "China"
+    },
+    {
+      "q": "Currency of Iran?",
+      "a": "Rial"
+    }
+  ]
+}
